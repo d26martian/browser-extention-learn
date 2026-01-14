@@ -1,0 +1,30 @@
+# Node.js
+node_modules/
+dist/
+build/
+.cache/
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+.venv
+
+# Optional caches
+.npm
+.eslintcache
+.node_repl_history
+
+# IDE/Editor files (examples)
+.vscode/ # Optional, track if you want to share specific settings
+.idea/
+*.swp
+.DS_Store # macOS specific
+Thumbs.db # Windows specific

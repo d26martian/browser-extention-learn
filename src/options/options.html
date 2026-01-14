@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки расширения</title>
+    <link rel="stylesheet" href="options.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="options-container">
+        <!-- Боковая панель навигации -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-rocket"></i>
+                    <h2>Настройки</h2>
+                </div>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-section="general">
+                        <i class="fas fa-cog"></i>
+                        <span>Основные</span>
+                    </li>
+                    <li class="nav-item" data-section="features">
+                        <i class="fas fa-sliders-h"></i>
+                        <span>Функции</span>
+                    </li>
+                    <li class="nav-item" data-section="appearance">
+                        <i class="fas fa-palette"></i>
+                        <span>Внешний вид</span>
+                    </li>
+                    <li class="nav-item" data-section="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>Уведомления</span>
+                    </li>
+                    <li class="nav-item" data-section="privacy">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Конфиденциальность</span>
+                    </li>
+                    <li class="nav-item" data-section="storage">
+                        <i class="fas fa-database"></i>
+                        <span>Хранилище</span>
+                    </li>
+                    <li class="nav-item" data-section="about">
+                        <i class="fas fa-info-circle"></i>
+                        <span>О расширении</span>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="version-info">
+                    <span>Версия 1.0.0</span>
+                </div>
+                <button class="btn btn-text" id="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Назад</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Основное содержимое -->
+        <main class="main-content">
+            <!-- Шапка -->
+            <header class="content-header">
+                <h1 id="section-title">Основные настройки</h1>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="export-btn">
+                        <i class="fas fa-download"></i>
+                        <span>Экспорт</span>
+                    </button>
+                    <button class="btn btn-primary" id="save-btn">
+                        <i class="fas fa-save"></i>
+                        <span>Сохранить</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Секции настроек -->
+            <div class="sections-container">
+                <!-- Основные настройки -->
+                <section id="general-section" class="settings-section active">
+                    <div class="settings-group">
+                        <h3><i class="fas fa-power-off"></i> Общие</h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Автозапуск</label>
+                                <p class="setting-description">Запускать расширение при старте браузера</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="auto-start" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Язык интерфейса</label>
+                                <p class="setting-description">Язык меню и сообщений расширения</p>
+                            </div>
+                            <select id="language-select" class="select-input">
+                                <option value="ru">Русский</option>
+                                <option value="en">English</option>
+                                <option value="es">Español</option>
+                                <option value="de">Deutsch</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Горячие клавиши</label>
+                                <p class="setting-description">Настройка сочетаний клавиш для быстрого доступа</p>
+                            </div>
+                            <button class="btn btn-outline" id="configure-hotkeys">
+                                <i class="fas fa-keyboard"></i>
+                                <span>Настроить</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3><i class="fas fa-sync-alt"></i> Обновления</h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Автообновление</label>
+                                <p class="setting-description">Автоматически проверять обновления расширения</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="auto-update" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Канал обновлений</label>
+                                <p class="setting-description">Выберите стабильную или тестовую версию</p>
+                            </div>
+                            <select id="update-channel" class="select-input">
+                                <option value="stable">Стабильный</option>
+                                <option value="beta">Бета</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Настройки функций -->
+                <section id="features-section" class="settings-section">
+                    <div class="settings-group">
+                        <h3><i class="fas fa-star"></i> Основные функции</h3>
+                        
+                        <div class="feature-settings">
+                            <div class="feature-setting">
+                                <div class="feature-info">
+                                    <div class="feature-header">
+                                        <i class="fas fa-moon"></i>
+                                        <span class="feature-name">Темная тема</span>
+                                    </div>
+                                    <p class="feature-description">Автоматически включать темный режим на сайтах</p>
+                                </div>
+                                <div class="feature-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="dark-mode-feature" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-setting">
+                                <div class="feature-info">
+                                    <div class="feature-header">
+                                        <i class="fas fa-ban"></i>
+                                        <span class="feature-name">Блокировка рекламы</span>
+                                    </div>
+                                    <p class="feature-description">Блокировать рекламные и трекерные запросы</p>
+                                </div>
+                                <div class="feature-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="ad-block-feature" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-setting">
+                                <div class="feature-info">
+                                    <div class="feature-header">
+                                        <i class="fas fa-book-reader"></i>
+                                        <span class="feature-name">Режим чтения</span>
+                                    </div>
+                                    <p class="feature-description">Упрощать страницы для удобного чтения</p>
+                                </div>
+                                <div class="feature-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="reader-mode-feature">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3><i class="fas fa-magic"></i> Дополнительные функции</h3>
+                        
+                        <div class="feature-settings">
+                            <div class="feature-setting">
+                                <div class="feature-info">
+                                    <div class="feature-header">
+                                        <i class="fas fa-bed"></i>
+                                        <span class="feature-name">Ночной режим</span>
+                                    </div>
+                                    <p class="feature-description">Фильтр синего света для защиты глаз</p>
+                                </div>
+                                <div class="feature-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="night-mode-feature">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-setting">
+                                <div class="feature-info">
+                                    <div class="feature-header">
+                                        <i class="fas fa-highlighter"></i>
+                                        <span class="feature-name">Подсветка ссылок</span>
+                                    </div>
+                                    <p class="feature-description">Выделять внешние и внутренние ссылки</p>
+                                </div>
+                                <div class="feature-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="highlight-links-feature">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="feature-setting">
+                                <div class="feature-info">
+                                    <div class="feature-header">
+                                        <i class="fas fa-eye"></i>
+                                        <span class="feature-name">Контрастность</span>
+                                    </div>
+                                    <p class="feature-description">Увеличивать контрастность текста</p>
+                                </div>
+                                <div class="feature-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="contrast-feature">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Внешний вид -->
+                <section id="appearance-section" class="settings-section">
+                    <div class="settings-group">
+                        <h3><i class="fas fa-paint-brush"></i> Темы</h3>
+                        
+                        <div class="theme-selector">
+                            <div class="theme-option active" data-theme="light">
+                                <div class="theme-preview light-theme">
+                                    <div class="theme-header"></div>
+                                    <div class="theme-content"></div>
+                                </div>
+                                <span class="theme-name">Светлая</span>
+                            </div>
+                            
+                            <div class="theme-option" data-theme="dark">
+                                <div class="theme-preview dark-theme">
+                                    <div class="theme-header"></div>
+                                    <div class="theme-content"></div>
+                                </div>
+                                <span class="theme-name">Темная</span>
+                            </div>
+                            
+                            <div class="theme-option" data-theme="auto">
+                                <div class="theme-preview auto-theme">
+                                    <div class="theme-header"></div>
+                                    <div class="theme-content"></div>
+                                </div>
+                                <span class="theme-name">Авто</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3><i class="fas fa-font"></i> Шрифты</h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Размер шрифта</label>
+                                <p class="setting-description">Размер текста в интерфейсе расширения</p>
+                            </div>
+                            <select id="font-size" class="select-input">
+                                <option value="small">Маленький</option>
+                                <option value="medium" selected>Средний</option>
+                                <option value="large">Большой</option>
+                            </select>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Семейство шрифтов</label>
+                                <p class="setting-description">Шрифт для текста расширения</p>
+                            </div>
+                            <select id="font-family" class="select-input">
+                                <option value="system">Системный</option>
+                                <option value="roboto">Roboto</option>
+                                <option value="open-sans">Open Sans</option>
+                                <option value="georgia">Georgia</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3><i class="fas fa-eye"></i> Иконка расширения</h3>
+                        
+                        <div class="icon-selector">
+                            <div class="icon-option active" data-icon="default">
+                                <div class="icon-preview">
+                                    <i class="fas fa-rocket"></i>
+                                </div>
+                                <span class="icon-name">Стандартная</span>
+                            </div>
+                            
+                            <div class="icon-option" data-icon="simple">
+                                <div class="icon-preview">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <span class="icon-name">Простая</span>
+                            </div>
+                            
+                            <div class="icon-option" data-icon="minimal">
+                                <div class="icon-preview">
+                                    <i class="fas fa-bolt"></i>
+                                </div>
+                                <span class="icon-name">Минимальная</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Уведомления -->
+                <section id="notifications-section" class="settings-section">
+                    <div class="settings-group">
+                        <h3><i class="fas fa-bell"></i> Уведомления</h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Показывать уведомления</label>
+                                <p class="setting-description">Отображать уведомления расширения</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="show-notifications" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Звук уведомлений</label>
+                                <p class="setting-description">Воспроизводить звук при появлении уведомления</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="notification-sound">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Длительность показа</label>
+                                <p class="setting-description">Время отображения уведомления (секунд)</p>
+                            </div>
+                            <input type="range" id="notification-duration" min="3" max="30" value="5" class="slider-input">
+                            <span class="slider-value" id="duration-value">5 сек</span>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3><i class="fas fa-bell-slash"></i> Типы уведомлений</h3>
+                        
+                        <div class="notification-types">
+                            <div class="notification-type">
+                                <div class="type-info">
+                                    <span class="type-name">Обновления</span>
+                                    <p class="type-description">Уведомления о новых версиях расширения</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="update-notifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="notification-type">
+                                <div class="type-info">
+                                    <span class="type-name">Статистика</span>
+                                    <p class="type-description">Ежедневная статистика использования</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="stats-notifications">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="notification-type">
+                                <div class="type-info">
+                                    <span class="type-name">Ошибки</span>
+                                    <p class="type-description">Уведомления об ошибках расширения</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="error-notifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="notification-type">
+                                <div class="type-info">
+                                    <span class="type-name">Подсказки</span>
+                                    <p class="type-description">Полезные советы по использованию</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="tips-notifications">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Конфиденциальность -->
+                <section id="privacy-section" class="settings-section">
+                    <div class="settings-group">
+                        <h3><i class="fas fa-shield-alt"></i> Конфиденциальность</h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Анонимная статистика</label>
+                                <p class="setting-description">Отправлять анонимные данные для улучшения расширения</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="analytics" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Кэширование данных</label>
+                                <p class="setting-description">Сохранять данные для ускорения работы</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="caching" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Третьи стороны</label>
+                                <p class="setting-description">Разрешить обращение к сторонним сервисам</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="third-party">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3><i class="fas fa-user-secret"></i> Данные</h3>
+                        
+                        <div class="privacy-actions">
+                            <button class="btn btn-outline" id="view-data-btn">
+                                <i class="fas fa-eye"></i>
+                                <span>Просмотреть данные</span>
+                            </button>
+                            
+                            <button class="btn btn-outline" id="export-data-btn">
+                                <i class="fas fa-download"></i>
+                                <span>Экспорт данных</span>
+                            </button>
+                            
+                            <button class="btn btn-danger" id="clear-data-btn">
+                                <i class="fas fa-trash"></i>
+                                <span>Очистить данные</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3><i class="fas fa-cookie"></i> Cookies</h3>
+                        
+                        <div class="setting-item">
+                            <div class="setting-info">
+                                <label class="setting-label">Хранить cookies</label>
+                                <p class="setting-description">Сохранять cookies для сохранения сессий</p>
+                            </div>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="store-cookies" checked>
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Хранилище -->
+                <section id="storage-section" class="settings-section">
+                    <div class="settings-group">
+                        <h3><i class="fas fa-hdd"></i> Использование хранилища</h3>
+                        
+                        <div class="storage-info">
+                            <div class="storage-meter">
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 35%"></div>
+                                </div>
+                                <div class="meter-labels">
+                                    <span class="meter-used">35% использовано</span>
+                                    <span class="meter-total">2.1 МБ / 5 МБ</span>
+                                </div>
+                            </div>
+                            
+                            <div class="storage-breakdown">
+                                <div class="breakdown-item">
+                                    <span class="breakdown-name">Настройки</span>
+                                    <span class="breakdown-size">0.8 МБ</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-name">Кэш</span>
+                                    <span class="breakdown-size">1.2 МБ</span>
+                                </div>
+                                <div class="breakdown-item">
+                                    <span class="breakdown-name">Статистика</span>
+                                    <span class="breakdown-size">0.1 МБ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3><i class="fas fa-broom"></i> Очистка</h3>
+                        
+                        <div class="cleanup-options">
+                            <div class="cleanup-option">
+                                <div class="option-info">
+                                    <label class="option-label">Очищать кэш</label>
+                                    <p class="option-description">Автоматически очищать кэш каждую неделю</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="auto-clean-cache">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="cleanup-option">
+                                <div class="option-info">
+                                    <label class="option-label">Удалять старые данные</label>
+                                    <p class="option-description">Удалять данные старше 30 дней</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="delete-old-data">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="cleanup-actions">
+                            <button class="btn btn-outline" id="clear-cache-btn">
+                                <i class="fas fa-broom"></i>
+                                <span>Очистить кэш</span>
+                            </button>
+                            
+                            <button class="btn btn-outline" id="optimize-storage-btn">
+                                <i class="fas fa-compress-alt"></i>
+                                <span>Оптимизировать</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="settings-group">
+                        <h3><i class="fas fa-download"></i> Резервные копии</h3>
+                        
+                        <div class="backup-info">
+                            <div class="backup-item">
+                                <div class="backup-details">
+                                    <span class="backup-name">Последняя резервная копия</span>
+                                    <span class="backup-date">2 дня назад</span>
+                                </div>
+                                <button class="btn btn-outline" id="restore-backup-btn">
+                                    <i class="fas fa-undo"></i>
+                                    <span>Восстановить</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="backup-schedule">
+                            <div class="setting-item">
+                                <div class="setting-info">
+                                    <label class="setting-label">Авто-бэкап</label>
+                                    <p class="setting-description">Создавать резервные копии автоматически</p>
+                                </div>
+                                <select id="backup-frequency" class="select-input">
+                                    <option value="daily">Ежедневно</option>
+                                    <option value="weekly" selected>Еженедельно</option>
+                                    <option value="monthly">Ежемесячно</option>
+                                    <option value="never">Никогда</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- О расширении -->
+                <section id="about-section" class="settings-section">
+                    <div class="about-header">
+                        <div class="about-logo">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <div class="about-info">
+                            <h2>Мое расширение</h2>
+                            <p class="about-version">Версия 1.0.0</p>
+                            <p class="about-description">Мощное расширение для улучшения вашего браузинга</p>
+                        </div>
+                    </div>
+                    
+                    <div class="about-content">
+                        <div class="about-section">
+                            <h3><i class="fas fa-info-circle"></i> Информация</h3>
+                            <div class="about-details">
+                                <div class="detail-item">
+                                    <span class="detail-label">ID расширения:</span>
+                                    <span class="detail-value" id="extension-id">...</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Дата установки:</span>
+                                    <span class="detail-value">15 января 2024</span>
+                                </div>
+                                <div class="detail-item">
+                                    <span class="detail-label">Последнее обновление:</span>
+                                    <span class="detail-value">20 января 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="about-section">
+                            <h3><i class="fas fa-code"></i> Разработка</h3>
+                            <p>Разработано с ❤️ для улучшения вашего опыта веб-серфинга.</p>
+                            <div class="developer-links">
+                                <a href="#" class="dev-link">
+                                    <i class="fab fa-github"></i>
+                                    <span>GitHub</span>
+                                </a>
+                                <a href="#" class="dev-link">
+                                    <i class="fas fa-bug"></i>
+                                    <span>Сообщить об ошибке</span>
+                                </a>
+                                <a href="#" class="dev-link">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <span>Предложить идею</span>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="about-section">
+                            <h3><i class="fas fa-shield-alt"></i> Лицензия</h3>
+                            <p>Это расширение распространяется под лицензией MIT. Исходный код открыт и доступен для изучения и модификации.</p>
+                            <button class="btn btn-outline" id="view-license-btn">
+                                <i class="fas fa-file-alt"></i>
+                                <span>Просмотреть лицензию</span>
+                            </button>
+                        </div>
+                        
+                        <div class="about-section">
+                            <h3><i class="fas fa-hands-helping"></i> Поддержка</h3>
+                            <p>Если вам нравится это расширение, рассмотрите возможность поддержки разработчика.</p>
+                            <div class="support-actions">
+                                <button class="btn btn-primary" id="donate-btn">
+                                    <i class="fas fa-heart"></i>
+                                    <span>Поддержать проект</span>
+                                </button>
+                                <button class="btn btn-outline" id="rate-btn">
+                                    <i class="fas fa-star"></i>
+                                    <span>Оценить в магазине</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-footer">
+                        <div class="legal-links">
+                            <a href="#" class="legal-link">Политика конфиденциальности</a>
+                            <a href="#" class="legal-link">Условия использования</a>
+                            <a href="#" class="legal-link">Удаление данных</a>
+                        </div>
+                        
+                        <div class="reset-actions">
+                            <button class="btn btn-danger" id="reset-settings-btn">
+                                <i class="fas fa-redo"></i>
+                                <span>Сбросить все настройки</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <!-- Уведомления -->
+            <div class="notifications-area">
+                <div class="notification" id="save-notification">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Настройки сохранены</span>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="options.js"></script>
+</body>
+</html>

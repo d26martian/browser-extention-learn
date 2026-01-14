@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+    
+    <!-- Динамическое определение title для разных страниц -->
+    <title id="page-title">Chrome Extension</title>
+    
+    <!-- Предзагрузка критических ресурсов -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Manifest для PWA -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <meta name="theme-color" content="#000000" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vite-project</title>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <!-- Fallback для старых браузеров -->
+    <noscript>
+      Для работы расширения требуется JavaScript. 
+      Пожалуйста, включите его в настройках браузера.
+  </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

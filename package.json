@@ -1,0 +1,28 @@
+{
+  "name": "chrome-extension",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "extension-ui"
+  ],
+  "scripts": {
+    "build": "npm run build:ui && npm run build:extension",
+    "build:ui": "cd extension-ui && npm run build",
+    "build:extension": "node scripts/build-extension.js",
+    "watch": "concurrently \"npm run watch:ui\" \"npm run watch:extension\"",
+    "watch:ui": "cd extension-ui && npm run start",
+    "watch:extension": "nodemon --watch src --ext ts,js,json --exec \"npm run build:extension\""
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.245",
+    "concurrently": "^8.2.2",
+    "copy-webpack-plugin": "^11.0.0",
+    "css-loader": "^6.8.1",
+    "nodemon": "^3.0.1",
+    "style-loader": "^3.3.3",
+    "ts-loader": "^9.4.4",
+    "typescript": "^5.2.2",
+    "webpack": "^5.88.2",
+    "webpack-cli": "^5.1.4"
+  }
+}
